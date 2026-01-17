@@ -1,5 +1,4 @@
 import { GoogleGenAI, GenerateContentResponse, Chat, Type } from "@google/genai";
-// Fixed: Corrected import path from './types' to '../types' as the types file is in the parent directory.
 import { AnalysisResult, RiskLevel, ChatMessage } from '../types';
 
 // This function converts a base64 string to a GenerativePart
@@ -12,7 +11,7 @@ function fileToGenerativePart(base64: string, mimeType: string) {
   };
 }
 
-// Fixed: Always use the recommended initialization pattern for GoogleGenAI.
+// Initialized with process.env.API_KEY which is injected by Vite during the Netlify build process.
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 const analysisSchema = {
@@ -51,7 +50,6 @@ export async function analyzeBite(photoBase64: string, location: string, symptom
       },
     });
 
-    // Fixed: Used .text property directly as per the correct extraction method for GenerateContentResponse.
     const text = response.text?.trim();
     if (!text) {
         throw new Error("Received an empty response from the API.");
@@ -92,7 +90,6 @@ export async function getChatResponse(message: string): Promise<string> {
         let fullResponse = "";
         for await (const chunk of response) {
             const c = chunk as GenerateContentResponse
-            // Fixed: Handle cases where a streaming chunk's text might be undefined to prevent adding "undefined" to the response string.
             fullResponse += c.text || "";
         }
         return fullResponse;
