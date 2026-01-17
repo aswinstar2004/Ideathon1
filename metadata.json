@@ -1,0 +1,8 @@
+{
+  "name": "BITE SENSE AI",
+  "description": "An AI-powered Progressive Web App (PWA) to help users identify insect or animal bites, assess risk levels, and receive first-aid guidance. Features include photo analysis, symptom tracking, an AI chatbot, and emergency resources.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
